@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Voice Assistant Dashboard</title>
+<style>
+/* ===== smart.css content integrated ===== */
+/* Reset & Fonts */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+body {
+    background: linear-gradient(135deg,#7ec8e3,#f4c2d0,#6fb8e0,#eaa3b5);
+    color: #333;
+    font-size: 18px;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background-color: rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    backdrop-filter: blur(8px);
+}
+header h1 {
+    font-weight: 600;
+    font-size: 2.5rem;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: rgba(255,255,255,0.15);
+    padding: 0.8rem 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    backdrop-filter: blur(8px);
+}
+nav button {
+    background: rgba(255,255,255,0.3);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #fff;
+}
+nav button:hover, nav button.active {
+    background: rgba(255,255,255,0.6);
+    color: #000;
+    transform: scale(1.05);
+}
+
+/* Main content */
+main {
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+/* Sections as Cards */
+.section {
+    background: rgba(255,255,255,0.3);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+.section:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+.section h2 {
+    margin-bottom: 1rem;
+    font-weight: 600;
+    font-size: 2rem;
+    color: #fff;
+}
+
+/* Lists Styling */
+.section ul {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+.section ul li {
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.2);
+    transition: 0.2s;
+    font-size: 1.1rem;
+    color: #fff;
+}
+.section ul li:hover {
+    background: rgba(255,255,255,0.6);
+    color: #000;
+}
+
+/* Charts Styling */
+canvas {
+    background: rgba(255,255,255,0.3);
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+/* Scrollbar Styling */
+.section ul::-webkit-scrollbar {
+    width: 10px;
+}
+.section ul::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+}
+.section ul::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 4px;
+}
+.section ul::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.5);
+}
+
+/* Responsive Layout */
+@media (min-width: 768px) {
+    main { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1200px) {
+    main { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Smart Voice Assistant Dashboard</h1>
+</header>
+
+<nav>
+    <button class="active" onclick="showSection('logs')">Command Logs</button>
+    <button onclick="showSection('users')">Top Users</button>
+    <button onclick="showSection('reminders')">Reminders</button>
+    <button onclick="showSection('tasks')">Tasks</button>
+    <button onclick="showSection('charts')">Charts</button>
+    <button onclick="showSection('analytics')">Analytics</button>
+    <button onclick="showSection('settings')">Settings</button>
+</nav>
+
+<main>
+    <section id="logs" class="section">
+        <h2>Recent Commands</h2>
+        <ul id="logList">
+            <li>Play music</li>
+            <li>Open email</li>
+            <li>Check weather</li>
+            <li>Set reminder for 6 PM</li>
+        </ul>
+    </section>
+
+    <section id="users" class="section" style="display:none">
+        <h2>Top Active Users</h2>
+        <ul id="userList">
+            <li>User1 - 120 commands</li>
+            <li>User2 - 95 commands</li>
+            <li>User3 - 80 commands</li>
+        </ul>
+    </section>
+
+    <section id="reminders" class="section" style="display:none">
+        <h2>Pending Reminders</h2>
+        <ul id="reminderList">
+            <li>Submit report by 5 PM</li>
+            <li>Doctor appointment tomorrow</li>
+            <li>Call friend at 8 PM</li>
+        </ul>
+    </section>
+
+    <section id="tasks" class="section" style="display:none">
+        <h2>Tasks Overview</h2>
+        <ul id="taskList">
+            <li>Complete Python project</li>
+            <li>Prepare ML dataset</li>
+            <li>Check analytics results</li>
+        </ul>
+    </section>
+
+    <section id="charts" class="section" style="display:none">
+        <h2>Analytics Charts</h2>
+        <canvas id="commandsOverTime" height="250"></canvas>
+        <canvas id="topWordsChart" height="250" style="margin-top:30px;"></canvas>
+        <canvas id="userActivityChart" height="250" style="margin-top:30px;"></canvas>
+        <canvas id="remindersChart" height="250" style="margin-top:30px;"></canvas>
+    </section>
+
+    <section id="analytics" class="section" style="display:none">
+        <h2>Advanced Analytics</h2>
+        <p><strong>Total Commands:</strong> 1200</p>
+        <p><strong>Unique Commands:</strong> 85</p>
+        <p><strong>Most Used Command:</strong> Play Music</p>
+        <p><strong>ML-ready Features:</strong> Commands per hour, user activity summary</p>
+        <ul>
+            <li>User1: 120 commands/hour peak at 6 PM</li>
+            <li>User2: 95 commands/hour peak at 5 PM</li>
+            <li>User3: 80 commands/hour peak at 7 PM</li>
+        </ul>
+    </section>
+
+    <section id="settings" class="section" style="display:none">
+        <h2>Settings</h2>
+        <div>
+            <label for="themeSelect">Theme:</label>
+            <select id="themeSelect" onchange="changeTheme(this.value)">
+                <option value="default">Calm Gradient</option>
+                <option value="dark">Dark Mode</option>
+                <option value="light">Light Mode</option>
+            </select>
+        </div>
+        <div style="margin-top:1rem;">
+            <label for="fontSize">Font Size:</label>
+            <input type="range" id="fontSize" min="14" max="24" value="18" onchange="adjustFont(this.value)">
+        </div>
+        <div style="margin-top:1rem;">
+            <label for="notifyToggle">Notifications:</label>
+            <input type="checkbox" id="notifyToggle" checked>
+        </div>
+    </section>
+</main>
+
+<script>
+// ===== smart.js content integrated =====
+function showSection(id) {
+    const sections = document.querySelectorAll('main .section');
+    sections.forEach(sec => sec.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+
+    const buttons = document.querySelectorAll('nav button');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`nav button[onclick="showSection('${id}')"]`).classList.add('active');
+}
+showSection('logs');
+
+// Charts
+const ctx1 = document.getElementById('commandsOverTime').getContext('2d');
+const commandsOverTime = new Chart(ctx1,{
+    type:'line',
+    data:{
+        labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets:[{
+            label:'Commands per Day',
+            data:[12,19,10,15,22,17,25],
+            borderColor:'#1ca3ec',
+            backgroundColor:'rgba(28,163,236,0.2)',
+            tension:0.3,
+            fill:true,
+            pointRadius:6
+        }]
+    },
+    options:{responsive:true, plugins:{legend:{labels:{color:'#fff'}}}, scales:{x:{ticks:{color:'#fff'}},y:{ticks:{color:'#fff'}}}}
+});
+
+const ctx2 = document.getElementById('topWordsChart').getContext('2d');
+const topWordsChart = new Chart(ctx2,{
+    type:'bar',
+    data:{labels:['Play','Open','Check','Set','Call','Submit','Complete'],datasets:[{label:'Top Words',data:[25,18,15,20,10,12,8],backgroundColor:'#ff8cb3'}]},
+    options:{responsive:true, plugins:{legend:{labels:{color:'#fff'}}}, scales:{x:{ticks:{color:'#fff'}},y:{ticks:{color:'#fff'}}}}
+});
+
+const ctx3 = document.getElementById('userActivityChart').getContext('2d');
+const userActivityChart = new Chart(ctx3,{
+    type:'pie',
+    data:{labels:['User1','User2','User3'],datasets:[{label:'User Activity',data:[120,95,80],backgroundColor:['#1ca3ec','#ff8cb3','#ffdd99']}]},
+    options:{plugins:{legend:{labels:{color:'#fff'}}}}
+});
+
+const ctx4 = document.getElementById('remindersChart').getContext('2d');
+const remindersChart = new Chart(ctx4,{
+    type:'doughnut',
+    data:{labels:['Pending','Completed'],datasets:[{label:'Reminders Status',data:[5,10],backgroundColor:['#ff8cb3','#1ca3ec']}]},
+    options:{plugins:{legend:{labels:{color:'#fff'}}}}
+});
+
+// Settings functions
+function changeTheme(theme){
+    if(theme==='dark') document.body.style.background='linear-gradient(135deg,#2c3e50,#34495e,#2c3e50,#34495e)';
+    else if(theme==='light') document.body.style.background='linear-gradient(135deg,#e3f2fd,#fce4ec,#e3f2fd,#fce4ec)';
+    else document.body.style.background='linear-gradient(135deg,#7ec8e3,#f4c2d0,#6fb8e0,#eaa3b5)';
+}
+
+function adjustFont(size){
+    document.body.style.fontSize=size+'px';
+}
+</script>
+
+</body>
+</html>

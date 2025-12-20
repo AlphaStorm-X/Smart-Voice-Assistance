@@ -1,0 +1,167 @@
+/* ===== Reset & Fonts ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    /* Slightly darker calm gradient */
+    background: linear-gradient(135deg, #7ec8e3, #f4c2d0, #6fb8e0, #eaa3b5);
+    background-size: 400% 400%;
+    animation: backgroundShift 30s ease infinite;
+    min-height: 100vh;
+    color: #111; /* Darker text for visibility */
+}
+
+@keyframes backgroundShift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* ===== Header ===== */
+header {
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+header h1 {
+    font-weight: 700;
+    font-size: 2.4rem;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+}
+
+/* ===== Navigation ===== */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    padding: 0.8rem 1.5rem;
+    border-radius: 20px;
+    margin: 1.5rem auto;
+    max-width: 95%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+nav button {
+    background: rgba(255, 255, 255, 0.2);
+    color: #111;
+    border: none;
+    padding: 0.7rem 1.6rem;
+    border-radius: 50px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+nav button:hover, nav button.active {
+    background: linear-gradient(45deg, #1ca3ec, #ff8cb3); /* Darker blue + pink */
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* ===== Main Content ===== */
+main {
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+/* ===== Sections as Cards ===== */
+.section {
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(12px);
+    padding: 2rem;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    color: #fff;
+}
+
+.section:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.section h2 {
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* ===== Lists Styling ===== */
+.section ul {
+    list-style: none;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.section ul li {
+    padding: 0.9rem 1.4rem;
+    margin-bottom: 0.7rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    font-weight: 500;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.section ul li:hover {
+    background: linear-gradient(45deg, #1ca3ec, #ff8cb3);
+    color: #fff;
+    transform: scale(1.02);
+}
+
+/* ===== Charts Styling ===== */
+canvas {
+    background: rgba(0,0,0,0.2);
+    border-radius: 25px;
+    padding: 1rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* ===== Scrollbar Styling for Lists ===== */
+.section ul::-webkit-scrollbar {
+    width: 10px;
+}
+
+.section ul::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.1);
+    border-radius: 6px;
+}
+
+.section ul::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #1ca3ec, #ff8cb3);
+    border-radius: 6px;
+}
+
+.section ul::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #0f7acb, #ff5c90);
+}
+
+/* ===== Responsive Layout ===== */
+@media (min-width: 768px) {
+    main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    main {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
